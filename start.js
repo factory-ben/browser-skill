@@ -28,8 +28,9 @@ execSync("mkdir -p ~/.cache/scraping", { stdio: "ignore" });
 
 if (useProfile) {
     // Sync profile with rsync (much faster on subsequent runs)
+    const chromeProfile = `${process.env.HOME}/Library/Application Support/Google/Chrome/`;
     execSync(
-        'rsync -a --delete "/Users/bentossell/Library/Application Support/Google/Chrome/" ~/.cache/scraping/',
+        `rsync -a --delete "${chromeProfile}" ~/.cache/scraping/`,
         { stdio: "pipe" },
     );
 }
